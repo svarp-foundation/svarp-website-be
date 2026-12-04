@@ -185,10 +185,16 @@ def delete_job(db: Session, job_id: str):
     return False
 
 # Job Application CRUD
-def create_job_application(db: Session, application: schemas.JobApplicationCreate, resume_path: str):
+def create_job_application(
+    db: Session,
+    application: schemas.JobApplicationCreate,
+    resume_path: str,
+    photo_path: str | None = None,
+):
     db_application = models.JobApplication(
-        **application.dict(),
-        resume_path=resume_path
+        **application.model_dump(),
+        resume_path=resume_path,
+        photo_path=photo_path,
     )
     db.add(db_application)
     db.commit()

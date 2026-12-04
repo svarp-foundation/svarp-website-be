@@ -1,5 +1,5 @@
-from pydantic import BaseModel, EmailStr, ConfigDict
-from typing import Optional, List, Union
+from pydantic import BaseModel, EmailStr, ConfigDict, Field
+from typing import Optional, List, Union, Literal
 from datetime import datetime, date
 
 # User Schemas
@@ -254,14 +254,29 @@ class Job(JobBase):
 
 # Job Application Schemas
 class JobApplicationBase(BaseModel):
-    job_id: str
+    job_id: Optional[str] = None
     full_name: str
     email: EmailStr
     phone: str
+    base_location: Optional[str] = None
+    key_skills: Optional[str] = None
+    key_skills_experience: Optional[str] = None
+    total_experience: Optional[str] = None
+    company_name: Optional[str] = None
+    designation: Optional[str] = None
+    years: Optional[str] = None
+    employment_type: Optional[str] = None
     cover_letter: Optional[str] = None
 
 class JobApplicationCreate(JobApplicationBase):
-    pass
+    job_id: str = Field(..., min_length=1)
+    full_name: str = Field(..., min_length=1)
+    phone: str = Field(..., min_length=1)
+    base_location: str = Field(..., min_length=1)
+    key_skills: str = Field(..., min_length=1)
+    key_skills_experience: str = Field(..., min_length=1)
+    total_experience: str = Field(..., min_length=1)
+    employment_type: Literal["Freelancer", "Professional"]
 
 class JobApplicationUpdate(BaseModel):
     status: str
@@ -269,6 +284,7 @@ class JobApplicationUpdate(BaseModel):
 class JobApplication(JobApplicationBase):
     id: str
     resume_path: str
+    photo_path: Optional[str] = None
     status: str
     created_at: datetime
     job: Optional[Job] = None

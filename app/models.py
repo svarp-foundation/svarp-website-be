@@ -135,7 +135,16 @@ class JobApplication(Base):
     full_name = Column(String, nullable=False)
     email = Column(String, nullable=False)
     phone = Column(String, nullable=False)
+    base_location = Column(String, nullable=True)
+    key_skills = Column(Text, nullable=True)
+    key_skills_experience = Column(String, nullable=True)
+    total_experience = Column(String, nullable=True)
+    company_name = Column(String, nullable=True)
+    designation = Column(String, nullable=True)
+    years = Column(String, nullable=True)
     resume_path = Column(String, nullable=False)
+    photo_path = Column(String, nullable=True)
+    employment_type = Column(String, nullable=True) # Freelancer, Professional
     cover_letter = Column(Text, nullable=True)
     status = Column(String, default="pending") # pending, reviewed, interviewed, rejected, hired
     created_at = Column(DateTime(timezone=True), server_default=func.now())
