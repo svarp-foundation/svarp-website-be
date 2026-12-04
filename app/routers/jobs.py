@@ -94,7 +94,7 @@ async def apply_for_job(
     key_skills: str = Form(...),
     key_skills_experience: str = Form(...),
     total_experience: str = Form(...),
-    employment_type: str = Form(...),
+    employment_type: Optional[str] = Form(None),
     company_name: Optional[str] = Form(None),
     designation: Optional[str] = Form(None),
     years: Optional[str] = Form(None),
@@ -122,7 +122,11 @@ async def apply_for_job(
             company_name=company_name.strip() if company_name and company_name.strip() else None,
             designation=designation.strip() if designation and designation.strip() else None,
             years=years.strip() if years and years.strip() else None,
-            employment_type=employment_type.strip(),
+            employment_type=(
+                employment_type.strip()
+                if employment_type and employment_type.strip()
+                else job.job_type
+            ),
             cover_letter=cover_letter.strip() if cover_letter and cover_letter.strip() else None,
         )
     except ValidationError as exc:
